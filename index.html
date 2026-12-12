@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081c22">
+  <meta name="description" content="اتاق مارها؛ بازی مار آنلاین فقط با دوستان، ساخت اتاق با کد، پنج بازیکن واقعی و بدون بات.">
+  <title>اتاق مارها | پنج دوست، یک میدان</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./peerjs.min.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+<canvas id="arena" aria-label="میدان بازی مارها"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<section id="menu" class="screen">
+  <header class="brandbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">S</span> اتاق مارها</a><span class="pill"><i></i> فقط بازیکن واقعی</span></header>
+  <main class="menu-layout">
+    <div class="intro">
+      <div class="eyebrow">PRIVATE SNAKE ARENA <span></span></div>
+      <h1>پنج دوست.<br>یک میدان.<br><em>یک مار بزرگ‌تر.</em></h1>
+      <p class="intro-copy">اتاقت را بساز، کد را برای دوست‌ها بفرست<br>و میدان را با هم بگیرید. هیچ باتی در کار نیست.</p>
+      <div class="snake-art" aria-hidden="true">
+        <svg viewBox="0 0 650 320" fill="none"><defs><linearGradient id="snakeG" x1="80" y1="230" x2="590" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#148872"/><stop offset=".55" stop-color="#53eaa2"/><stop offset="1" stop-color="#c4ff7b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="14"/></filter></defs><path d="M45 245C160 320 253 152 158 116C40 72 240 33 297 108C370 204 490 213 466 114C452 58 516 34 579 61" stroke="#79f5ac" stroke-opacity=".15" stroke-width="75" filter="url(#glow)"/><path d="M45 245C160 320 253 152 158 116C40 72 240 33 297 108C370 204 490 213 466 114C452 58 516 34 579 61" stroke="#06181c" stroke-width="59" stroke-linecap="round"/><path d="M45 245C160 320 253 152 158 116C40 72 240 33 297 108C370 204 490 213 466 114C452 58 516 34 579 61" stroke="url(#snakeG)" stroke-width="49" stroke-linecap="round"/><path d="M45 245C160 320 253 152 158 116C40 72 240 33 297 108C370 204 490 213 466 114C452 58 516 34 579 61" stroke="#ecffdb" stroke-opacity=".19" stroke-width="41" stroke-dasharray="4 17" stroke-linecap="round"/><ellipse cx="587" cy="64" rx="35" ry="28" fill="#bcff7b" transform="rotate(18 587 64)"/><ellipse cx="588" cy="47" rx="10" ry="12" fill="white"/><ellipse cx="583" cy="73" rx="10" ry="12" fill="white"/><ellipse cx="592" cy="47" rx="4" ry="6" fill="#092421"/><ellipse cx="587" cy="74" rx="4" ry="6" fill="#092421"/><circle cx="368" cy="70" r="7" fill="#ffce73"/><circle cx="311" cy="270" r="5" fill="#b994ff"/><circle cx="58" cy="63" r="5" fill="#71d3ff"/><circle cx="536" cy="245" r="8" fill="#baff83"/><circle cx="602" cy="165" r="5" fill="#fa85a3"/></svg>
+      </div>
+      <div class="featureline"><span>۰ بات</span><b>·</b><span>۵ بازیکن</span><b>·</b><span>اتاق خصوصی</span></div>
+    </div>
+    <div class="menu-card">
+      <span class="card-kicker">شروع یک رقابت دوستانه</span><h2>وارد میدان شو</h2><p class="muted">اول اسم خودت را بنویس.</p>
+      <label for="playerName">اسم شما <span>۱</span></label><input id="playerName" maxlength="20" placeholder="دوست‌ها تو را چه صدا می‌زنند؟" autocomplete="nickname">
+      <div class="color-row"><span>رنگ مار شما</span><div id="colorPicker" role="group" aria-label="انتخاب رنگ مار"></div></div>
+      <button id="hostBtn" class="primary big">هاست · ساخت اتاق <span aria-hidden="true">↗</span></button>
+      <div class="divider"><span>یا به اتاق دوستت برو</span></div>
+      <label for="roomInput">کد ورود <span>۳</span></label><div class="join-row"><input id="roomInput" maxlength="6" placeholder="کد ۶ رقمی" inputmode="numeric" autocomplete="off" dir="ltr"><button id="joinBtn" class="secondary">ورود به کد</button></div>
+      <p id="menuStatus" class="status" role="status" aria-live="polite">بدون حساب کاربری. بدون نصب. فقط بازی.</p>
+      <details class="help"><summary>چطور بازی کنیم؟</summary><p>هاست یک کد می‌گیرد. چهار دوست دیگر همان کد را وارد می‌کنند. با تکمیل پنج نفر، هاست بازی را شروع می‌کند.</p><p>جهت: ماوس یا کلیدهای جهت / WASD. سرعت: Space یا کلیک چپ. روی موبایل: جوی‌استیک و دکمه سرعت.</p><p>غذا بخور؛ سر حریف را به بدن خودت بکشان. سرعت، طول مصرف می‌کند. برخورد با بدن خودت مجاز است. مرز میدان خطرناک است.</p><p>به اینترنت و اتصال WebRTC نیاز است. اگر اتصال برقرار نشد، اینترنت یا هاست دیگری را امتحان کنید. هاست باید صفحه را باز و فعال نگه دارد.</p></details>
+    </div>
+  </main><footer class="menu-footer"><span>ساخته‌شده برای رقابت، نه برای بات‌ها.</span><span dir="ltr">SNAKE ROOM / 01</span></footer>
+</section>
+<section id="lobby" class="screen hidden">
+  <header class="brandbar"><span class="brand"><span class="brand-icon">S</span> اتاق مارها</span><button id="leaveLobby" class="text-btn">خروج از اتاق ←</button></header>
+  <main class="lobby-card"><span class="card-kicker">قبل از ورود به میدان</span><h1>دوست‌ها را خبر کن.</h1><p class="muted">این کد را فقط برای هم‌بازی‌ها بفرست.</p><div class="code-panel"><span>کد اتاق</span><strong id="roomCode" dir="ltr">------</strong><button id="copyCode" class="secondary">کپی کد</button></div><div class="lobby-heading"><h2>بازیکن‌ها</h2><span id="seatCount" class="pill">۱ از ۵</span></div><div id="seatList"></div><p id="lobbyStatus" class="status" role="status" aria-live="polite"></p><button id="startBtn" class="primary big" disabled>منتظر تکمیل ۵ نفر…</button><p class="tiny">همه‌ی مارها توسط انسان کنترل می‌شوند. ورود نفر ششم بسته است.</p></main>
+</section>
+<section id="hud" class="hidden">
+  <div class="hud-top"><div class="hud-left"><button id="leaveGame" class="icon-btn" aria-label="خروج از بازی">←</button><div class="hud-score"><small>طول مار شما</small><strong id="score">۰</strong></div><div class="room-chip">اتاق <span id="hudCode" dir="ltr"></span></div></div><div id="netInfo" class="net-info">متصل</div></div>
+  <aside class="leaderboard"><div class="board-title">برترین مارها <span id="liveCount">۵</span></div><div id="rankList"></div></aside>
+  <div class="bottom-hint">غذا بخور، مسیر را ببند، زنده بمان.<span>جهت: ماوس / WASD · سرعت: Space / کلیک</span></div>
+  <canvas id="minimap" width="146" height="146" aria-label="نقشه کوچک میدان"></canvas>
+  <div id="joystick" aria-label="کنترل جهت با لمس"><div id="joystickKnob"></div></div><button id="boostBtn" aria-label="افزایش سرعت">سرعت<small>نگه دار</small></button>
+  <div id="pauseOverlay" class="center-overlay hidden"><div class="overlay-card"><h2>میدان موقتاً متوقف است</h2><p>هاست باید به صفحه‌ی بازی برگردد.</p></div></div>
+  <div id="deathOverlay" class="center-overlay hidden"><div class="overlay-card"><span class="card-kicker">یک پیچ اشتباه، یک شروع تازه</span><h2>مارت از میدان رفت.</h2><p id="deathReason"></p><p id="deathStats" class="muted"></p><button id="respawnBtn" class="primary big">دوباره وارد میدان شو</button><p class="tiny">امتیاز طول از اول شروع می‌شود؛ حذف‌ها و رکوردت باقی می‌ماند.</p></div></div>
+  <button id="resetBtn" class="reset-btn hidden">برگشت همه به لابی</button>
+</section>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
